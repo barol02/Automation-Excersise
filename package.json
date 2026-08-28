@@ -5,7 +5,11 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.61.1",
-    "@types/node": "^26.1.0"
+    "@types/node": "^26.1.0",
+    "newman": "^6.2.2",
+    "newman-reporter-htmlextra": "^1.23.1"
   },
-  "scripts": {}
+  "scripts": {
+    "test:api": "newman run tests/postman/collection.json -e tests/postman/environment.json --reporters cli,htmlextra --reporter-htmlextra-export reports/api-report.html"
+  }
 }

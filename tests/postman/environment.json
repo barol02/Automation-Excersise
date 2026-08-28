@@ -1,0 +1,16 @@
+{
+	"id": "0907bae7-b1d3-40fa-8646-2cddc89f6182",
+	"name": "Automation Excersise",
+	"values": [
+		{
+			"key": "baseUrl",
+			"value": "https://automationexercise.com/api",
+			"type": "default",
+			"enabled": true
+		}
+	],
+	"color": null,
+	"_postman_variable_scope": "environment",
+	"_postman_exported_at": "2026-08-28T19:04:38.299Z",
+	"_postman_exported_using": "Postman/12.25.7-260828-0231"
+}
