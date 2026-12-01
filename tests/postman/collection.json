@@ -1,702 +1,837 @@
 {
-  "info": {
-    "_postman_id": "4ace4f36-4a9d-4040-ae52-e8748c869237",
-    "name": "Automation Excersise",
-    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "_exporter_id": "47186713",
-    "_collection_link": "https://go.postman.co/collection/47186713-4ace4f36-4a9d-4040-ae52-e8748c869237?source=collection_link"
-  },
-  "item": [
-    {
-      "name": "Get All Product List",
-      "protocolProfileBehavior": {
-        "disableBodyPruning": true
-      },
-      "request": {
-        "method": "GET",
-        "header": [],
-        "body": {
-          "mode": "formdata",
-          "formdata": []
-        },
-        "url": {
-          "raw": "{{baseUrl}}/productsList",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "productsList"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "POST to All Products List",
-      "request": {
-        "method": "POST",
-        "header": [],
-        "url": {
-          "raw": "{{baseUrl}}/productsList",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "productsList"
-          ]
-        }
-      },
-      "response": [
-        {
-          "name": "POST to All Products List",
-          "originalRequest": {
-            "method": "POST",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/productsList",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "productsList"
-              ]
-            }
-          },
-          "status": "OK",
-          "code": 200,
-          "_postman_previewlanguage": null,
-          "header": [
-            {
-              "key": "Date",
-              "value": "Fri, 28 Aug 2026 18:13:00 GMT"
-            },
-            {
-              "key": "Content-Type",
-              "value": "text/html; charset=utf-8"
-            },
-            {
-              "key": "Transfer-Encoding",
-              "value": "chunked"
-            },
-            {
-              "key": "Connection",
-              "value": "keep-alive"
-            },
-            {
-              "key": "vary",
-              "value": "Accept,Cookie,Accept-Encoding"
-            },
-            {
-              "key": "referrer-policy",
-              "value": "same-origin"
-            },
-            {
-              "key": "x-frame-options",
-              "value": "DENY"
-            },
-            {
-              "key": "x-content-type-options",
-              "value": "nosniff"
-            },
-            {
-              "key": "allow",
-              "value": "OPTIONS, GET, PUT, POST, DELETE"
-            },
-            {
-              "key": "x-powered-by",
-              "value": "Phusion Passenger(R) 6.1.8"
-            },
-            {
-              "key": "status",
-              "value": "200 OK"
-            },
-            {
-              "key": "Nel",
-              "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
-            },
-            {
-              "key": "Server",
-              "value": "cloudflare"
-            },
-            {
-              "key": "cf-cache-status",
-              "value": "DYNAMIC"
-            },
-            {
-              "key": "Report-To",
-              "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=zVqiLjBcfeNDUCGo5vhZGE%2BsDXp8SjGx04FALeOHJE9I9C%2Bds4rsf2DozDDyyBjLr4KPs9xn8ZLT6khYA5hJxBqcN7HCOMCD55viQmtxizbmXAR7C%2FwpfVC9%2BiIKwWpr9zMzzKZWJu1q\"}]}"
-            },
-            {
-              "key": "Content-Encoding",
-              "value": "br"
-            },
-            {
-              "key": "CF-RAY",
-              "value": "a3254993afd47c67-IAD"
-            },
-            {
-              "key": "alt-svc",
-              "value": "h3=\":443\"; ma=86400"
-            }
-          ],
-          "cookie": [],
-          "body": "{\"responseCode\": 405, \"message\": \"This request method is not supported.\"}"
-        }
-      ]
-    },
-    {
-      "name": "Get All Brands List",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "{{baseUrl}}/brandsList",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "brandsList"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "PUT To All Brands List",
-      "request": {
-        "method": "PUT",
-        "header": [],
-        "url": {
-          "raw": "{{baseUrl}}/brandsList",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "brandsList"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "POST To Search Product",
-      "request": {
-        "method": "POST",
-        "header": [],
-        "body": {
-          "mode": "formdata",
-          "formdata": [
-            {
-              "key": "search_product",
-              "value": "tshirt",
-              "type": "text",
-              "uuid": "3baab14a-53d4-43cb-a859-f76e9c4ab985"
-            }
-          ]
-        },
-        "url": {
-          "raw": "{{baseUrl}}/searchProduct?=",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "searchProduct"
-          ],
-          "query": [
-            {
-              "key": "",
-              "value": ""
-            }
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "POST To Search Product without search_product parameter",
-      "request": {
-        "method": "POST",
-        "header": [],
-        "url": {
-          "raw": "{{baseUrl}}/searchProduct?search_product=top",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "searchProduct"
-          ],
-          "query": [
-            {
-              "key": "search_product",
-              "value": "top",
-              "type": "text"
-            }
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "POST To Verify Login without email parameter",
-      "request": {
-        "method": "POST",
-        "header": [],
-        "body": {
-          "mode": "formdata",
-          "formdata": [
-            {
-              "key": "email",
-              "value": "qa_automation_user@example.com",
-              "type": "text",
-              "uuid": "3baab14a-53d4-43cb-a859-f76e9c4ab985"
-            },
-            {
-              "key": "",
-              "value": "",
-              "type": "text",
-              "uuid": "d81fd065-5205-491b-a9a4-5e0596df4499"
-            }
-          ]
-        },
-        "url": {
-          "raw": "{{baseUrl}}/verifyLogin\n",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "verifyLogin\n"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "POST To Verify Login with valid details",
-      "request": {
-        "method": "POST",
-        "header": [],
-        "body": {
-          "mode": "formdata",
-          "formdata": [
-            {
-              "key": "email",
-              "value": "qa_automation_user@example.com",
-              "type": "text",
-              "uuid": "3baab14a-53d4-43cb-a859-f76e9c4ab985"
-            },
-            {
-              "key": "password",
-              "value": "SecurePassword123!",
-              "type": "text",
-              "uuid": "d81fd065-5205-491b-a9a4-5e0596df4499"
-            }
-          ]
-        },
-        "url": {
-          "raw": "{{baseUrl}}/verifyLogin",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "verifyLogin"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "DELETE To Verify Login",
-      "request": {
-        "method": "DELETE",
-        "header": [],
-        "body": {
-          "mode": "formdata",
-          "formdata": [
-            {
-              "key": "email",
-              "value": "qa_automation_user@example.com",
-              "type": "text",
-              "uuid": "3baab14a-53d4-43cb-a859-f76e9c4ab985"
-            },
-            {
-              "key": "password",
-              "value": "SecurePassword123!",
-              "type": "text",
-              "uuid": "d81fd065-5205-491b-a9a4-5e0596df4499"
-            }
-          ]
-        },
-        "url": {
-          "raw": "{{baseUrl}}/verifyLogin\n",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "verifyLogin\n"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "POST To Verify Login with invalid details",
-      "request": {
-        "method": "POST",
-        "header": [],
-        "body": {
-          "mode": "formdata",
-          "formdata": [
-            {
-              "key": "email",
-              "value": "email",
-              "type": "text",
-              "uuid": "3baab14a-53d4-43cb-a859-f76e9c4ab985"
-            },
-            {
-              "key": "password",
-              "value": "password",
-              "type": "text",
-              "uuid": "d81fd065-5205-491b-a9a4-5e0596df4499"
-            }
-          ]
-        },
-        "url": {
-          "raw": "{{baseUrl}}/verifyLogin\n",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "verifyLogin\n"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "POST To Create/Register User Account",
-      "request": {
-        "method": "POST",
-        "header": [],
-        "body": {
-          "mode": "formdata",
-          "formdata": [
-            {
-              "key": "name",
-              "value": "Jan Testowy",
-              "type": "text",
-              "uuid": "321a3ce4-5609-488f-ab2d-06f93db1aa7c"
-            },
-            {
-              "key": "email",
-              "value": "testuser_jan123@example.com",
-              "type": "text",
-              "uuid": "4bd929f2-f34a-4c50-ac85-3d5393e05066"
-            },
-            {
-              "key": "password",
-              "value": "SuperSecret123!",
-              "type": "text",
-              "uuid": "a9caa95e-e10d-42ba-ba5f-d660560d6052"
-            },
-            {
-              "key": "title",
-              "value": "Mr",
-              "type": "text",
-              "uuid": "20681b85-1a24-4b49-8dba-643a6d3f8440"
-            },
-            {
-              "key": "birth_date",
-              "value": "15",
-              "type": "text",
-              "uuid": "cd1cf715-3c89-4c44-b03e-e5457325b485"
-            },
-            {
-              "key": "birth_month",
-              "value": "06",
-              "type": "text",
-              "uuid": "e9d781a1-1993-4b95-8fda-02087f38e2e1"
-            },
-            {
-              "key": "birth_year",
-              "value": "1995",
-              "type": "text",
-              "uuid": "0bfe9705-63dd-409f-bc35-530a3f93f3d1"
-            },
-            {
-              "key": "firstname",
-              "value": "Jan",
-              "type": "text",
-              "uuid": "f8a16768-0971-411e-b0b5-2a80e07faf36"
-            },
-            {
-              "key": "lastname",
-              "value": "Testowy",
-              "type": "text",
-              "uuid": "968b0be4-a0af-491d-835d-fcd44fd800fc"
-            },
-            {
-              "key": "company",
-              "value": "QA Solutions Ltd",
-              "type": "text",
-              "uuid": "7bd2994a-5aac-4d1b-b23c-5ff64b70e078"
-            },
-            {
-              "key": "address1",
-              "value": "ul. Testowa 42/5",
-              "type": "text",
-              "uuid": "f91bfb96-32f5-40c2-8bb8-a7a29d2d44bc"
-            },
-            {
-              "key": "address2",
-              "value": "Budynek B",
-              "type": "text",
-              "uuid": "628616b9-eef8-402a-9caa-e6ca5ab4507d"
-            },
-            {
-              "key": "country",
-              "value": "Poland",
-              "type": "text",
-              "uuid": "9bc1e1e8-268a-45a5-8bb8-7f36ff606e35"
-            },
-            {
-              "key": "zipcode",
-              "value": "00-001",
-              "type": "text",
-              "uuid": "aba8d1d6-2ec6-4807-a11a-160defe71946"
-            },
-            {
-              "key": "state",
-              "value": "Mazowieckie",
-              "type": "text",
-              "uuid": "3bf4b9f8-1102-4de7-9316-fd00676d2a68"
-            },
-            {
-              "key": "city",
-              "value": "Warszawa",
-              "type": "text",
-              "uuid": "8a906485-03d8-4cbd-98ea-5d4a750c27be"
-            },
-            {
-              "key": "mobile_number",
-              "value": "+48500123456",
-              "type": "text",
-              "uuid": "09c00c20-afb4-4985-a5aa-fbb522e8dc34"
-            }
-          ]
-        },
-        "url": {
-          "raw": "{{baseUrl}}/createAccount",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "createAccount"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "DELETE METHOD To Delete User Account",
-      "request": {
-        "method": "DELETE",
-        "header": [],
-        "body": {
-          "mode": "formdata",
-          "formdata": [
-            {
-              "key": "email",
-              "value": "testuser_jan123@example.com",
-              "type": "text",
-              "uuid": "c8d26100-395f-4c18-9b57-37cbf45f3128"
-            },
-            {
-              "key": "password",
-              "value": "SuperSecret123!",
-              "type": "text",
-              "uuid": "e40f1330-2646-4bdb-8169-d686cb424db2"
-            }
-          ]
-        },
-        "url": {
-          "raw": "{{baseUrl}}/deleteAccount",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "deleteAccount"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "PUT METHOD To Update User Account",
-      "request": {
-        "method": "PUT",
-        "header": [],
-        "body": {
-          "mode": "formdata",
-          "formdata": [
-            {
-              "key": "name",
-              "value": " Janusz Zaktualizowany,",
-              "type": "text",
-              "uuid": "321a3ce4-5609-488f-ab2d-06f93db1aa7c"
-            },
-            {
-              "key": "email",
-              "value": "testuser_jan123@example.com",
-              "type": "text",
-              "uuid": "4bd929f2-f34a-4c50-ac85-3d5393e05066"
-            },
-            {
-              "key": "password",
-              "value": "SuperSecret123!",
-              "type": "text",
-              "uuid": "a9caa95e-e10d-42ba-ba5f-d660560d6052"
-            },
-            {
-              "key": "title",
-              "value": " Dr,",
-              "type": "text",
-              "uuid": "20681b85-1a24-4b49-8dba-643a6d3f8440"
-            },
-            {
-              "key": "birth_date",
-              "value": " 20,",
-              "type": "text",
-              "uuid": "cd1cf715-3c89-4c44-b03e-e5457325b485"
-            },
-            {
-              "key": "birth_month",
-              "value": " 11,",
-              "type": "text",
-              "uuid": "e9d781a1-1993-4b95-8fda-02087f38e2e1"
-            },
-            {
-              "key": "birth_year",
-              "value": " 1990,",
-              "type": "text",
-              "uuid": "0bfe9705-63dd-409f-bc35-530a3f93f3d1"
-            },
-            {
-              "key": "firstname",
-              "value": " Janusz,",
-              "type": "text",
-              "uuid": "f8a16768-0971-411e-b0b5-2a80e07faf36"
-            },
-            {
-              "key": "lastname",
-              "value": " Zaktualizowany,",
-              "type": "text",
-              "uuid": "968b0be4-a0af-491d-835d-fcd44fd800fc"
-            },
-            {
-              "key": "company",
-              "value": " NextGen QA Corp,",
-              "type": "text",
-              "uuid": "7bd2994a-5aac-4d1b-b23c-5ff64b70e078"
-            },
-            {
-              "key": "address1",
-              "value": " al. Nowoczesna 100/12,",
-              "type": "text",
-              "uuid": "f91bfb96-32f5-40c2-8bb8-a7a29d2d44bc"
-            },
-            {
-              "key": "address2",
-              "value": " Piętro 4,",
-              "type": "text",
-              "uuid": "628616b9-eef8-402a-9caa-e6ca5ab4507d"
-            },
-            {
-              "key": "country",
-              "value": " Poland,",
-              "type": "text",
-              "uuid": "9bc1e1e8-268a-45a5-8bb8-7f36ff606e35"
-            },
-            {
-              "key": "zipcode",
-              "value": " 30-002,",
-              "type": "text",
-              "uuid": "aba8d1d6-2ec6-4807-a11a-160defe71946"
-            },
-            {
-              "key": "state",
-              "value": " Małopolskie,",
-              "type": "text",
-              "uuid": "3bf4b9f8-1102-4de7-9316-fd00676d2a68"
-            },
-            {
-              "key": "city",
-              "value": " Kraków,",
-              "type": "text",
-              "uuid": "8a906485-03d8-4cbd-98ea-5d4a750c27be"
-            },
-            {
-              "key": "mobile_number",
-              "value": " +48600987654",
-              "type": "text",
-              "uuid": "09c00c20-afb4-4985-a5aa-fbb522e8dc34"
-            }
-          ]
-        },
-        "url": {
-          "raw": "{{baseUrl}}/updateAccount",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "updateAccount"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "GET user account detail by email",
-      "protocolProfileBehavior": {
-        "disableBodyPruning": true
-      },
-      "request": {
-        "method": "GET",
-        "header": [],
-        "body": {
-          "mode": "formdata",
-          "formdata": [
-            {
-              "key": "email",
-              "value": "testuser_jan123@example.com",
-              "type": "text",
-              "uuid": "c8d26100-395f-4c18-9b57-37cbf45f3128"
-            }
-          ]
-        },
-        "url": {
-          "raw": "{{baseUrl}}/getUserDetailByEmail?email=testuser_jan123@example.com",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "getUserDetailByEmail"
-          ],
-          "query": [
-            {
-              "key": "email",
-              "value": "testuser_jan123@example.com",
-              "type": "text"
-            }
-          ]
-        }
-      },
-      "response": []
-    }
-  ],
-  "variable": [
-    {
-      "key": "baseUrl",
-      "value": ""
-    }
-  ]
+	"info": {
+		"_postman_id": "4ace4f36-4a9d-4040-ae52-e8748c869237",
+		"name": "Automation Excersise",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "47186713",
+		"_collection_link": "https://go.postman.co/collection/47186713-4ace4f36-4a9d-4040-ae52-e8748c869237?source=collection_link"
+	},
+	"item": [
+		{
+			"name": "Get All Product List",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"const body = pm.response.json();",
+							"",
+							"pm.test(\"HTTP status is 200\", () => pm.response.to.have.status(200));",
+							"pm.test(\"responseCode is 200\", () => pm.expect(body.responseCode).to.eql(200));",
+							"pm.test(\"products list is not empty\", () => pm.expect(body.products).to.be.an(\"array\").that.is.not.empty);"
+						]
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/productsList",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"productsList"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "POST to All Products List",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"const body = pm.response.json();",
+							"",
+							"pm.test(\"HTTP status is 200\", () => pm.response.to.have.status(200));",
+							"pm.test(\"responseCode is 405\", () => pm.expect(body.responseCode).to.eql(405));",
+							"pm.test(\"message is correct\", () => pm.expect(body.message).to.eql(\"This request method is not supported.\"));"
+						]
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/productsList",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"productsList"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "POST to All Products List",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/productsList",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"productsList"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": null,
+					"header": [
+						{
+							"key": "Date",
+							"value": "Fri, 28 Aug 2026 18:13:00 GMT"
+						},
+						{
+							"key": "Content-Type",
+							"value": "text/html; charset=utf-8"
+						},
+						{
+							"key": "Transfer-Encoding",
+							"value": "chunked"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "vary",
+							"value": "Accept,Cookie,Accept-Encoding"
+						},
+						{
+							"key": "referrer-policy",
+							"value": "same-origin"
+						},
+						{
+							"key": "x-frame-options",
+							"value": "DENY"
+						},
+						{
+							"key": "x-content-type-options",
+							"value": "nosniff"
+						},
+						{
+							"key": "allow",
+							"value": "OPTIONS, GET, PUT, POST, DELETE"
+						},
+						{
+							"key": "x-powered-by",
+							"value": "Phusion Passenger(R) 6.1.8"
+						},
+						{
+							"key": "status",
+							"value": "200 OK"
+						},
+						{
+							"key": "Nel",
+							"value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+						},
+						{
+							"key": "Server",
+							"value": "cloudflare"
+						},
+						{
+							"key": "cf-cache-status",
+							"value": "DYNAMIC"
+						},
+						{
+							"key": "Report-To",
+							"value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=zVqiLjBcfeNDUCGo5vhZGE%2BsDXp8SjGx04FALeOHJE9I9C%2Bds4rsf2DozDDyyBjLr4KPs9xn8ZLT6khYA5hJxBqcN7HCOMCD55viQmtxizbmXAR7C%2FwpfVC9%2BiIKwWpr9zMzzKZWJu1q\"}]}"
+						},
+						{
+							"key": "Content-Encoding",
+							"value": "br"
+						},
+						{
+							"key": "CF-RAY",
+							"value": "a3254993afd47c67-IAD"
+						},
+						{
+							"key": "alt-svc",
+							"value": "h3=\":443\"; ma=86400"
+						}
+					],
+					"cookie": [],
+					"body": "{\"responseCode\": 405, \"message\": \"This request method is not supported.\"}"
+				}
+			]
+		},
+		{
+			"name": "Get All Brands List",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"const body = pm.response.json();",
+							"",
+							"pm.test(\"HTTP status is 200\", () => pm.response.to.have.status(200));",
+							"pm.test(\"responseCode is 200\", () => pm.expect(body.responseCode).to.eql(200));",
+							"pm.test(\"brands list is not empty\", () => pm.expect(body.brands).to.be.an(\"array\").that.is.not.empty);"
+						]
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/brandsList",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"brandsList"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "PUT To All Brands List",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"const body = pm.response.json();",
+							"",
+							"pm.test(\"HTTP status is 200\", () => pm.response.to.have.status(200));",
+							"pm.test(\"responseCode is 405\", () => pm.expect(body.responseCode).to.eql(405));",
+							"pm.test(\"message is correct\", () => pm.expect(body.message).to.eql(\"This request method is not supported.\"));"
+						]
+					}
+				}
+			],
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/brandsList",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"brandsList"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "POST To Search Product",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"const body = pm.response.json();",
+							"",
+							"pm.test(\"HTTP status is 200\", () => pm.response.to.have.status(200));",
+							"pm.test(\"responseCode is 200\", () => pm.expect(body.responseCode).to.eql(200));",
+							"pm.test(\"search returns products\", () => pm.expect(body.products).to.be.an(\"array\").that.is.not.empty);"
+						]
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/searchProduct",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"searchProduct"
+					]
+				},
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "search_product",
+							"value": "tshirt",
+							"type": "text"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "POST To Search Product without search_product parameter",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"const body = pm.response.json();",
+							"",
+							"pm.test(\"HTTP status is 200\", () => pm.response.to.have.status(200));",
+							"pm.test(\"responseCode is 400\", () => pm.expect(body.responseCode).to.eql(400));",
+							"pm.test(\"message is correct\", () => pm.expect(body.message).to.eql(\"Bad request, search_product parameter is missing in POST request.\"));"
+						]
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/searchProduct",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"searchProduct"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "POST To Create/Register User Account",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"// Unique email per run, so the collection never collides with an existing account.",
+							"pm.collectionVariables.set(\"userEmail\", `api_user_${Date.now()}@example.com`);"
+						]
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"const body = pm.response.json();",
+							"",
+							"pm.test(\"HTTP status is 200\", () => pm.response.to.have.status(200));",
+							"pm.test(\"responseCode is 201\", () => pm.expect(body.responseCode).to.eql(201));",
+							"pm.test(\"message is correct\", () => pm.expect(body.message).to.eql(\"User created!\"));"
+						]
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/createAccount",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"createAccount"
+					]
+				},
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "name",
+							"value": "{{userName}}",
+							"type": "text"
+						},
+						{
+							"key": "email",
+							"value": "{{userEmail}}",
+							"type": "text"
+						},
+						{
+							"key": "password",
+							"value": "{{userPassword}}",
+							"type": "text"
+						},
+						{
+							"key": "title",
+							"value": "Mr",
+							"type": "text"
+						},
+						{
+							"key": "birth_date",
+							"value": "15",
+							"type": "text"
+						},
+						{
+							"key": "birth_month",
+							"value": "06",
+							"type": "text"
+						},
+						{
+							"key": "birth_year",
+							"value": "1995",
+							"type": "text"
+						},
+						{
+							"key": "firstname",
+							"value": "Jan",
+							"type": "text"
+						},
+						{
+							"key": "lastname",
+							"value": "Testowy",
+							"type": "text"
+						},
+						{
+							"key": "company",
+							"value": "QA Solutions Ltd",
+							"type": "text"
+						},
+						{
+							"key": "address1",
+							"value": "ul. Testowa 42/5",
+							"type": "text"
+						},
+						{
+							"key": "address2",
+							"value": "Budynek B",
+							"type": "text"
+						},
+						{
+							"key": "country",
+							"value": "Poland",
+							"type": "text"
+						},
+						{
+							"key": "zipcode",
+							"value": "00-001",
+							"type": "text"
+						},
+						{
+							"key": "state",
+							"value": "Mazowieckie",
+							"type": "text"
+						},
+						{
+							"key": "city",
+							"value": "Warszawa",
+							"type": "text"
+						},
+						{
+							"key": "mobile_number",
+							"value": "+48500123456",
+							"type": "text"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "POST To Verify Login with valid details",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"const body = pm.response.json();",
+							"",
+							"pm.test(\"HTTP status is 200\", () => pm.response.to.have.status(200));",
+							"pm.test(\"responseCode is 200\", () => pm.expect(body.responseCode).to.eql(200));",
+							"pm.test(\"message is correct\", () => pm.expect(body.message).to.eql(\"User exists!\"));"
+						]
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/verifyLogin",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"verifyLogin"
+					]
+				},
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "email",
+							"value": "{{userEmail}}",
+							"type": "text"
+						},
+						{
+							"key": "password",
+							"value": "{{userPassword}}",
+							"type": "text"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "POST To Verify Login without email parameter",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"const body = pm.response.json();",
+							"",
+							"pm.test(\"HTTP status is 200\", () => pm.response.to.have.status(200));",
+							"pm.test(\"responseCode is 400\", () => pm.expect(body.responseCode).to.eql(400));",
+							"pm.test(\"message is correct\", () => pm.expect(body.message).to.eql(\"Bad request, email or password parameter is missing in POST request.\"));"
+						]
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/verifyLogin",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"verifyLogin"
+					]
+				},
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "password",
+							"value": "{{userPassword}}",
+							"type": "text"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "DELETE To Verify Login",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"const body = pm.response.json();",
+							"",
+							"pm.test(\"HTTP status is 200\", () => pm.response.to.have.status(200));",
+							"pm.test(\"responseCode is 405\", () => pm.expect(body.responseCode).to.eql(405));",
+							"pm.test(\"message is correct\", () => pm.expect(body.message).to.eql(\"This request method is not supported.\"));"
+						]
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/verifyLogin",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"verifyLogin"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "POST To Verify Login with invalid details",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"const body = pm.response.json();",
+							"",
+							"pm.test(\"HTTP status is 200\", () => pm.response.to.have.status(200));",
+							"pm.test(\"responseCode is 404\", () => pm.expect(body.responseCode).to.eql(404));",
+							"pm.test(\"message is correct\", () => pm.expect(body.message).to.eql(\"User not found!\"));"
+						]
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/verifyLogin",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"verifyLogin"
+					]
+				},
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "email",
+							"value": "not_a_user@example.com",
+							"type": "text"
+						},
+						{
+							"key": "password",
+							"value": "wrong-password",
+							"type": "text"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GET user account detail by email",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"const body = pm.response.json();",
+							"",
+							"pm.test(\"HTTP status is 200\", () => pm.response.to.have.status(200));",
+							"pm.test(\"responseCode is 200\", () => pm.expect(body.responseCode).to.eql(200));",
+							"pm.test(\"returns the created user\", () => {",
+							"    pm.expect(body.user.email).to.eql(pm.collectionVariables.get(\"userEmail\"));",
+							"    pm.expect(body.user.name).to.eql(pm.collectionVariables.get(\"userName\"));",
+							"});"
+						]
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/getUserDetailByEmail?email={{userEmail}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"getUserDetailByEmail"
+					],
+					"query": [
+						{
+							"key": "email",
+							"value": "{{userEmail}}"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "PUT METHOD To Update User Account",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"const body = pm.response.json();",
+							"",
+							"pm.test(\"HTTP status is 200\", () => pm.response.to.have.status(200));",
+							"pm.test(\"responseCode is 200\", () => pm.expect(body.responseCode).to.eql(200));",
+							"pm.test(\"message is correct\", () => pm.expect(body.message).to.eql(\"User updated!\"));"
+						]
+					}
+				}
+			],
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/updateAccount",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"updateAccount"
+					]
+				},
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "name",
+							"value": "Janusz Zaktualizowany",
+							"type": "text"
+						},
+						{
+							"key": "email",
+							"value": "{{userEmail}}",
+							"type": "text"
+						},
+						{
+							"key": "password",
+							"value": "{{userPassword}}",
+							"type": "text"
+						},
+						{
+							"key": "title",
+							"value": "Mrs",
+							"type": "text"
+						},
+						{
+							"key": "birth_date",
+							"value": "20",
+							"type": "text"
+						},
+						{
+							"key": "birth_month",
+							"value": "11",
+							"type": "text"
+						},
+						{
+							"key": "birth_year",
+							"value": "1990",
+							"type": "text"
+						},
+						{
+							"key": "firstname",
+							"value": "Janusz",
+							"type": "text"
+						},
+						{
+							"key": "lastname",
+							"value": "Zaktualizowany",
+							"type": "text"
+						},
+						{
+							"key": "company",
+							"value": "NextGen QA Corp",
+							"type": "text"
+						},
+						{
+							"key": "address1",
+							"value": "al. Nowoczesna 100/12",
+							"type": "text"
+						},
+						{
+							"key": "address2",
+							"value": "Piętro 4",
+							"type": "text"
+						},
+						{
+							"key": "country",
+							"value": "Poland",
+							"type": "text"
+						},
+						{
+							"key": "zipcode",
+							"value": "30-002",
+							"type": "text"
+						},
+						{
+							"key": "state",
+							"value": "Małopolskie",
+							"type": "text"
+						},
+						{
+							"key": "city",
+							"value": "Kraków",
+							"type": "text"
+						},
+						{
+							"key": "mobile_number",
+							"value": "+48600987654",
+							"type": "text"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "DELETE METHOD To Delete User Account",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"const body = pm.response.json();",
+							"",
+							"pm.test(\"HTTP status is 200\", () => pm.response.to.have.status(200));",
+							"pm.test(\"responseCode is 200\", () => pm.expect(body.responseCode).to.eql(200));",
+							"pm.test(\"message is correct\", () => pm.expect(body.message).to.eql(\"Account deleted!\"));"
+						]
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/deleteAccount",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"deleteAccount"
+					]
+				},
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "email",
+							"value": "{{userEmail}}",
+							"type": "text"
+						},
+						{
+							"key": "password",
+							"value": "{{userPassword}}",
+							"type": "text"
+						}
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": ""
+		},
+		{
+			"key": "userName",
+			"value": "Jan Testowy"
+		},
+		{
+			"key": "userEmail",
+			"value": ""
+		},
+		{
+			"key": "userPassword",
+			"value": "SuperSecret123!"
+		}
+	]
 }
