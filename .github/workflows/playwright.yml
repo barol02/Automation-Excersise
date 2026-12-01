@@ -48,19 +48,12 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Install Newman & HTML Reporter
-        run: npm install -g newman newman-reporter-htmlextra
-
       - name: Run Postman Collection
-        run: |
-          newman run postman/collection.json \
-            -e postman/environment.json \
-            --reporters cli,htmlextra \
-            --reporter-htmlextra-export postman-report/report.html
+        run: npm run test:api
 
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:
           name: postman-report
-          path: postman-report/
+          path: reports/
           retention-days: 30

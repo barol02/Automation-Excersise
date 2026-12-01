@@ -1,15 +1,13 @@
 {
-  "dependencies": {
-    "playwright": "^1.61.1",
-    "typescript": "^6.0.3"
-  },
   "devDependencies": {
     "@playwright/test": "^1.61.1",
     "@types/node": "^26.1.0",
     "newman": "^6.2.2",
-    "newman-reporter-htmlextra": "^1.23.1"
+    "newman-reporter-htmlextra": "^1.23.1",
+    "typescript": "^6.0.3"
   },
   "scripts": {
+    "test:ui": "playwright test",
     "test:api": "newman run tests/postman/collection.json -e tests/postman/environment.json --reporters cli,htmlextra --reporter-htmlextra-export reports/api-report.html"
   }
 }
