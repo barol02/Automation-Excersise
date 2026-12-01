@@ -1,5 +1,6 @@
 import { expect, type Locator, type Page } from '@playwright/test';
 import { NavBar } from './NavBar';
+import { waitForPageScripts } from './page-ready';
 import type { User } from '../user-data';
 
 export class ContactUsPage {
@@ -23,9 +24,7 @@ export class ContactUsPage {
 
     async fillContactUsForm(user: User) {
         await expect(this.getInTouchHeader).toBeVisible();
-        // The submit handler is an inline script at the bottom of the page.
-        // Submitting before the page finishes loading skips it and no success message appears.
-        await this.page.waitForLoadState('load');
+        await waitForPageScripts(this.page);
 
         await this.nameInput.fill(user.name);
         await this.emailInput.fill(user.email);
