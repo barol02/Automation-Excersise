@@ -1,26 +1,52 @@
 /**
- * User Data for test
+ * Test user data.
+ *
+ * Every call to createUser() returns a user with a unique email address,
+ * so tests never collide on the same account and can run in parallel.
  */
-// Generate a unique identifier based on the current timestamp
 
-export const USER_NAME = `TestUser_Alex`;
-export const USER_EMAIL = `qa_automation_user@example.com`;
-export const USER_PASSWORD = `SecurePassword123!`;
+export interface User {
+    name: string;
+    email: string;
+    password: string;
+    title: 'Mr' | 'Mrs';
+    birthDay: string;
+    birthMonth: string;   // month name, as shown in the sign-up form
+    birthYear: string;
+    firstName: string;
+    lastName: string;
+    company: string;
+    address1: string;
+    address2: string;
+    country: string;
+    state: string;
+    city: string;
+    zipcode: string;
+    mobileNumber: string;
+}
 
-export const USER_BIRTH_DAY = "15";
-export const USER_BIRTH_MONTH = "September";
-export const USER_BIRTH_YEAR = "1995";
+let counter = 0;
 
-export const USER_FIRST_NAME = "Alex";
-export const USER_LAST_NAME = `Tester`;
-
-export const COMPANY = "Automation Inc.";
-export const USER_ADDRESS1 = "123 Automation Street";
-export const USER_ADDRESS2 = "Suite 404";
-export const USER_COUNTRY = "United States";
-export const USER_STATE = "California";
-export const USER_CITY = "San Jose";
-export const USER_ZIPCODE = "95101";
-
-export const USER_MOBILE_NUMBER = "123456789"
-
+export function createUser(overrides: Partial<User> = {}): User {
+    const id = `${Date.now()}_${process.pid}_${counter++}`;
+    return {
+        name: 'TestUser_Alex',
+        email: `qa_automation_${id}@example.com`,
+        password: 'SecurePassword123!',
+        title: 'Mr',
+        birthDay: '15',
+        birthMonth: 'September',
+        birthYear: '1995',
+        firstName: 'Alex',
+        lastName: 'Tester',
+        company: 'Automation Inc.',
+        address1: '123 Automation Street',
+        address2: 'Suite 404',
+        country: 'United States',
+        state: 'California',
+        city: 'San Jose',
+        zipcode: '95101',
+        mobileNumber: '123456789',
+        ...overrides,
+    };
+}
