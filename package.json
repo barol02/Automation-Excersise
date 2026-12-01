@@ -8,6 +8,6 @@
   },
   "scripts": {
     "test:ui": "playwright test",
-    "test:api": "newman run tests/postman/collection.json -e tests/postman/environment.json --reporters cli,htmlextra --reporter-htmlextra-export reports/api-report.html"
+    "test:api": "newman run tests/postman/collection.json -e tests/postman/environment.json --reporters cli,htmlextra,json --reporter-htmlextra-export reports/api-report.html --reporter-json-export reports/api-results.json"
   }
 }

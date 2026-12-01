@@ -1,10 +1,14 @@
 # Automation Exercise – Test Automation Portfolio
 
+[![Tests](https://github.com/barol02/Automation-Excersise/actions/workflows/playwright.yml/badge.svg?branch=master)](https://github.com/barol02/Automation-Excersise/actions/workflows/playwright.yml)
+
+**Latest test results:** https://barol02.github.io/Automation-Excersise/
+
 A learning project for my QA Automation Engineer portfolio. It contains UI end-to-end tests and API tests for the practice site [automationexercise.com](https://automationexercise.com).
 
 - **UI tests:** [Playwright](https://playwright.dev) + TypeScript, built with the Page Object Model
 - **API tests:** Postman collection, run from the command line with [Newman](https://github.com/postmanlabs/newman)
-- **CI:** GitHub Actions runs both suites on every push and pull request to `master`/`main`
+- **CI:** GitHub Actions runs both suites on every push and every night, and publishes the reports to GitHub Pages
 
 ## Tech stack
 
@@ -44,6 +48,8 @@ A learning project for my QA Automation Engineer portfolio. It contains UI end-t
 │   └── postman/
 │       ├── collection.json            # Postman API test collection
 │       └── environment.json           # baseUrl = https://automationexercise.com/api
+├── scripts/
+│   └── report-summary.js              # CI: run summaries + GitHub Pages results page
 ├── test-image.jpg                     # File uploaded in the Contact Us test
 └── playwright.config.ts
 ```
@@ -133,9 +139,25 @@ Requests run in order and assert both the HTTP status and the `responseCode` in 
 
 ## Continuous integration
 
-The workflow [.github/workflows/playwright.yml](.github/workflows/playwright.yml) runs two jobs:
+The workflow [.github/workflows/playwright.yml](.github/workflows/playwright.yml) runs:
 
-1. **playwright-tests** installs the browsers, runs the Playwright suite and uploads `playwright-report/` as an artifact.
-2. **api-tests** runs `npm run test:api` and uploads `reports/` (the HTML report) as an artifact.
+- **on every push**, to any branch;
+- **every night at 00:00 Polish time** (`cron: '0 23 * * *'`; GitHub cron is in UTC, so in summer time it runs at 01:00). Scheduled runs use the `master` branch;
+- **on demand** with the "Run workflow" button in the Actions tab.
 
-Reports are kept for 30 days and can be downloaded from the Actions run page.
+It has three jobs:
+
+1. **playwright-tests** runs the Playwright suite and uploads `playwright-report/` as an artifact.
+2. **api-tests** runs `npm run test:api` and uploads `reports/` (HTML + JSON) as an artifact.
+3. **publish-reports** (only for `master`) builds a results page and publishes it to GitHub Pages, even when tests failed.
+
+### Where to see the results
+
+| Where | What you see |
+|-------|--------------|
+| [Results page](https://barol02.github.io/Automation-Excersise/) | Latest `master` / nightly run: pass/fail per suite, failed and flaky tests, links to the full Playwright and API reports |
+| Actions tab → a run → **Summary** | A results table for that run (every branch), produced by [scripts/report-summary.js](scripts/report-summary.js) |
+| Badge at the top of this README | Whether the latest `master` run passed |
+| Email | GitHub emails you when a run fails (scheduled runs notify whoever last edited the cron line) |
+
+Full reports are also kept as downloadable artifacts for 30 days.

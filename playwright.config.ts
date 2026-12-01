@@ -24,7 +24,14 @@ export default defineConfig({
      hit by too many browsers at once, so keep the number of parallel workers small. */
   workers: process.env.CI ? 2 : 4,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-  reporter: 'html',
+  /* html: full report; json: used by scripts/report-summary.js for CI summaries;
+     github: shows failures as annotations on the CI run (CI only). */
+  reporter: [
+    [process.env.CI ? 'list' : 'line'],
+    ['html', { open: 'never' }],
+    ['json', { outputFile: 'reports/ui-results.json' }],
+    ...(process.env.CI ? [['github'] as const] : []),
+  ],
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Base URL to use in actions like `await page.goto('')`. */
