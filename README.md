@@ -22,14 +22,23 @@ A learning project for my QA Automation Engineer portfolio. It contains UI end-t
 ├── .github/workflows/playwright.yml   # CI pipeline (UI + API jobs)
 ├── src/
 │   ├── pages/                         # Page Objects
-│   │   ├── HomePage.ts                # Home page + cookie consent handling
+│   │   ├── HomePage.ts                # Home page: consent, slider, scroll-up arrow, recommended items
 │   │   ├── NavBar.ts                  # Top navigation, logout, delete account
+│   │   ├── Footer.ts                  # Newsletter subscription (on every page)
+│   │   ├── Sidebar.ts                 # Category and brand filters
 │   │   ├── LoginPage.ts               # Login and "New User Signup" forms
 │   │   ├── SignUpPage.ts              # Account information form
-│   │   └── ContactUsPage.ts           # Contact Us form (with file upload)
+│   │   ├── ProductsPage.ts            # Product grid, search, add to cart
+│   │   ├── ProductDetailsPage.ts      # Product details, quantity, reviews
+│   │   ├── CartPage.ts                # Cart contents, remove, proceed to checkout
+│   │   ├── CheckoutPage.ts            # Addresses, order review, comment
+│   │   ├── PaymentPage.ts             # Card payment, order confirmation, invoice
+│   │   ├── ContactUsPage.ts           # Contact Us form (with file upload)
+│   │   └── page-ready.ts              # Waits for the site's JavaScript before clicking
 │   ├── fixtures.ts                    # Playwright fixtures: page objects, ad blocking, test users
 │   ├── api.ts                         # API helpers to create/delete test accounts
-│   └── user-data.ts                   # createUser() – unique test user data
+│   ├── user-data.ts                   # createUser() – unique test user data
+│   └── shop-data.ts                   # Products and test payment card
 ├── tests/
 │   ├── *.spec.ts                      # Playwright UI tests
 │   └── postman/
@@ -60,6 +69,8 @@ npx playwright show-report             # open the last HTML report
 ```
 
 > **Test isolation:** every test gets its own account with a unique email. Tests that need an existing user get one created through the API before the test (`registeredUser` fixture), and every account is deleted through the API afterwards. Tests don't depend on each other, so they run in parallel and in any order.
+>
+> **Site load:** automationexercise.com is a shared free site and sometimes answers with a "This website is under heavy load" page. The config limits parallel workers and retries a failed test once locally (twice on CI). A test that only passes on retry shows up as "flaky" in the report. Check its error snapshot to see whether it was the overload page.
 
 ### API tests (Postman / Newman)
 
@@ -83,7 +94,29 @@ The test cases come from the site's [Test Cases](https://automationexercise.com/
 | 4 | Logout User | `tests/4.Logout User.spec.ts` |
 | 5 | Register User with existing email | `tests/5. Register User with existing email.spec.ts` |
 | 6 | Contact Us Form (including file upload) | `tests/6. Contact Us Form.spec.ts` |
+| 7 | Verify Test Cases Page | `tests/7. Verify Test Cases Page.spec.ts` |
+| 8 | Verify All Products and product detail page | `tests/8. Verify All Products and product detail page.spec.ts` |
+| 9 | Search Product | `tests/9. Search Product.spec.ts` |
+| 10 | Verify Subscription in home page | `tests/10. Verify Subscription in home page.spec.ts` |
+| 11 | Verify Subscription in Cart page | `tests/11. Verify Subscription in Cart page.spec.ts` |
+| 12 | Add Products in Cart | `tests/12. Add Products in Cart.spec.ts` |
+| 13 | Verify Product quantity in Cart | `tests/13. Verify Product quantity in Cart.spec.ts` |
+| 14 | Place Order: Register while Checkout | `tests/14. Place Order Register while Checkout.spec.ts` |
+| 15 | Place Order: Register before Checkout | `tests/15. Place Order Register before Checkout.spec.ts` |
+| 16 | Place Order: Login before Checkout | `tests/16. Place Order Login before Checkout.spec.ts` |
+| 17 | Remove Products From Cart | `tests/17. Remove Products From Cart.spec.ts` |
+| 18 | View Category Products | `tests/18. View Category Products.spec.ts` |
+| 19 | View & Cart Brand Products | `tests/19. View & Cart Brand Products.spec.ts` |
+| 20 | Search Products and Verify Cart After Login | `tests/20. Search Products and Verify Cart After Login.spec.ts` |
+| 21 | Add review on product | `tests/21. Add review on product.spec.ts` |
+| 22 | Add to cart from Recommended items | `tests/22. Add to cart from Recommended items.spec.ts` |
+| 23 | Verify address details in checkout page | `tests/23. Verify address details in checkout page.spec.ts` |
+| 24 | Download Invoice after purchase order | `tests/24. Download Invoice after purchase order.spec.ts` |
+| 25 | Verify Scroll Up using 'Arrow' button and Scroll Down functionality | `tests/25. Verify Scroll Up using Arrow button and Scroll Down functionality.spec.ts` |
+| 26 | Verify Scroll Up without 'Arrow' button and Scroll Down functionality | `tests/26. Verify Scroll Up without Arrow button and Scroll Down functionality.spec.ts` |
 | – | Delete User | `tests/Delete User.spec.ts` |
+
+> **Test cases 14–16 and 24:** the site's step "Verify success message 'Your order has been placed successfully!'" refers to an alert the site shows only for a split second before redirecting. Asserting it would make the tests flaky, so they check the "Order Placed!" confirmation page instead.
 
 ### API (Postman)
 

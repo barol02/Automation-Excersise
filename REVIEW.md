@@ -231,6 +231,41 @@ In rough order of value for a portfolio project:
 1. **Add ESLint** (`@typescript-eslint`, plus `eslint-plugin-playwright`). It catches unused code, inconsistent naming and common Playwright mistakes (such as a missing `await`) automatically.
 2. **Push and watch CI go green** in the Actions tab. That confirms the pipeline works end to end.
 3. **Break something on purpose** (for example, change an expected message) and confirm the right test fails with a clear error.
-4. **Cover more test cases** from the site's list (products, cart, checkout). The fixtures make new tests short to write.
+4. ~~**Cover more test cases**~~ Done: see section 6.
 5. **Consider Playwright API tests** (`request` fixture) alongside or instead of Postman. That keeps all tests in one language, one runner and one report, and you already have `src/api.ts` as a start.
 6. **Rename spec files consistently** (`4.Logout User.spec.ts` is missing a space; `Delete User.spec.ts` has no number). Kebab-case without spaces (`04-logout-user.spec.ts`) is easier to use on the command line.
+
+---
+
+## 6. Round 2: test cases 7–26
+
+All remaining test cases from the site's list were added (20 new specs, 27 tests in total).
+
+### New files
+
+| File | Purpose |
+|------|---------|
+| `src/shop-data.ts` | Product data (id, name, price, category, brand), a test payment card, `formatPrice()`. |
+| `src/pages/ProductsPage.ts` | Product grid: "All Products", search, category/brand pages, add to cart. |
+| `src/pages/ProductDetailsPage.ts` | Product details, quantity, review form. |
+| `src/pages/CartPage.ts` | Cart rows (price, quantity, total), remove, proceed to checkout. |
+| `src/pages/CheckoutPage.ts` | Delivery/billing address checks, order review, comment, place order. |
+| `src/pages/PaymentPage.ts` | Card form, order confirmation, invoice download. |
+| `src/pages/Footer.ts`, `Sidebar.ts` | Shared page parts, reused the same way as `NavBar`. |
+| `src/pages/page-ready.ts` | `waitForPageScripts()`, explained below. |
+| `tests/7. … – 26. ….spec.ts` | One spec per test case. |
+
+`HomePage` gained the slider heading, scroll-up arrow and recommended items. `fixtures.ts` provides the new page objects.
+
+### Decisions
+
+- **"Your order has been placed successfully!" is not asserted.** The site shows that alert for a split second before redirecting. Checking it would make the tests fail at random, so tests 14–16 and 24 check the "Order Placed!" confirmation page instead. This is documented in `PaymentPage.verifyOrderPlaced()`.
+- **The invoice test reads the downloaded file.** It checks that the invoice contains the buyer's name and the amount, not only that a download happened.
+- **Test 22 (recommended items) reads the product id before clicking.** The carousel rotates on its own, so "click the first visible item" could click a different product than the one whose name was read.
+- **Fewer workers, one local retry.** The site sometimes answers "This website is under heavy load (queue full)". Retrying is safe only because the tests are independent (section 3.1). A test that passes on retry shows as "flaky" in the report.
+
+### Lesson: the same bug, in many places
+
+The Contact Us race condition (section 3.6) turned out to affect every button the site wires up with JavaScript: Add to cart, Search, Proceed To Checkout, Subscribe, and the review form. Clicking before the page finishes loading does nothing, and the test fails later with a confusing error. Five of the new tests failed this way on their first run.
+
+Instead of patching each test, the fix lives in one place, `waitForPageScripts()`, and the page objects call it before those buttons. When you find a bug, ask: *"where else could this happen?"* Fixing the pattern once is better than fixing the symptom many times.

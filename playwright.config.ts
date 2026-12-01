@@ -17,10 +17,12 @@ export default defineConfig({
   fullyParallel: true,
   /* Fail the build on CI if you accidentally left test.only in the source code. */
   forbidOnly: !!process.env.CI,
-  /* Retry on CI only */
-  retries: process.env.CI ? 2 : 0,
-  /* Opt out of parallel tests on CI. */
-  workers: process.env.CI ? 1 : undefined,
+  /* Retry to ride out the site's occasional "under heavy load" error page.
+     Safe because every test uses its own data and doesn't depend on other tests. */
+  retries: process.env.CI ? 2 : 1,
+  /* automationexercise.com is a shared free site and answers "under heavy load" when
+     hit by too many browsers at once, so keep the number of parallel workers small. */
+  workers: process.env.CI ? 2 : 4,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
   reporter: 'html',
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
