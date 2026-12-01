@@ -199,13 +199,43 @@ function indexHtml(siteDir) {
 `;
 }
 
+// ---------- GitHub annotations ----------
+
+/**
+ * Prints failures as GitHub "::error" annotations. They appear on the run page
+ * and, unlike the job logs, can be read without logging in to GitHub.
+ */
+function annotate(kind, sum) {
+    if (!process.env.GITHUB_ACTIONS) return;
+    const clean = s => String(s).replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A');
+    if (!sum) {
+        console.log(`::error title=${kind} tests::No results file found. The test run probably crashed before finishing.`);
+        return;
+    }
+    const failures = kind === 'UI' ? sum.failedTests : sum.failures;
+    for (const f of failures.slice(0, 10)) {
+        console.log(`::error title=${clean(kind)} test failed: ${clean(f.name).replace(/[:,]/g, ' ')}::${clean(f.error)}`);
+    }
+    if (kind === 'UI') {
+        for (const f of sum.flakyTests.slice(0, 10)) {
+            console.log(`::warning title=Flaky UI test: ${clean(f.name).replace(/[:,]/g, ' ')}::${clean(f.error)}`);
+        }
+    }
+}
+
 // ---------- CLI ----------
 
 const [mode, target] = process.argv.slice(2);
 let output;
-if (mode === 'ui') output = uiMarkdown(summarizeUi(readJson(target)));
-else if (mode === 'api') output = apiMarkdown(summarizeApi(readJson(target)));
-else if (mode === 'index') {
+if (mode === 'ui') {
+    const sum = summarizeUi(readJson(target));
+    annotate('UI', sum);
+    output = uiMarkdown(sum);
+} else if (mode === 'api') {
+    const sum = summarizeApi(readJson(target));
+    annotate('API', sum);
+    output = apiMarkdown(sum);
+} else if (mode === 'index') {
     fs.writeFileSync(path.join(target, 'index.html'), indexHtml(target));
     console.log(`Wrote ${path.join(target, 'index.html')}`);
     process.exit(0);
