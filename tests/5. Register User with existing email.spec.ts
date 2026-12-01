@@ -1,19 +1,9 @@
-import { test, expect } from '@playwright/test';
-import { HomePage } from '../src/pages/HomePage';
-import { LoginPage } from '../src/pages/LoginPage';
-import { SignUpPage } from '../src/pages/SignUpPage';
+import { test } from '../src/fixtures';
 
-test('Register User', async ({ page }) => {
-    const homePage = new HomePage(page);
-    const loginPage = new LoginPage(page);
-    const signUpPage = new SignUpPage(page);
-    await page.goto('')
-    
-    await homePage.handleConsent();
-    
-    await homePage.navBar.navigateTo('Home');
+test('Register User with existing email', async ({ homePage, loginPage, registeredUser }) => {
+    await homePage.goto();
     await homePage.navBar.verifyHomePageVisible();
-    await homePage.navBar.navigateTo('SignupLogin');
-    
-    await loginPage.signUpExistingUser();
+    await homePage.navBar.navigateTo('signupLogin');
+
+    await loginPage.signUpExistingUser(registeredUser);
 });

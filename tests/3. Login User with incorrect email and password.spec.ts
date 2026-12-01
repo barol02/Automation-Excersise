@@ -1,19 +1,11 @@
-import { test, expect } from '@playwright/test';
-import { HomePage } from '../src/pages/HomePage';
-import { LoginPage } from '../src/pages/LoginPage';
-import { SignUpPage } from '../src/pages/SignUpPage';
+import { test, expect } from '../src/fixtures';
 
-test('Login User with incorrect email and password', async ({ page }) => {
-    const homePage = new HomePage(page);
-    const loginPage = new LoginPage(page);
-    await page.goto('')
-    
-    await homePage.handleConsent();
-    
-    await homePage.navBar.navigateTo('Home');
+test('Login User with incorrect email and password', async ({ homePage, loginPage }) => {
+    await homePage.goto();
     await homePage.navBar.verifyHomePageVisible();
-    await homePage.navBar.navigateTo('SignupLogin');
-    
-    await loginPage.loginUser("random@email.com", "incorrect password");
+    await homePage.navBar.navigateTo('signupLogin');
+
+    await loginPage.loginUser('not_a_user@example.com', 'incorrect password');
+
     await expect(loginPage.loginErrorMessage).toBeVisible();
 });
